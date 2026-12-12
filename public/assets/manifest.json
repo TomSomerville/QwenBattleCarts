@@ -1,0 +1,16 @@
+{
+  "textures": {
+    "tree": "textures/tree.png",
+    "road": "textures/road.png",
+    "cactus": "textures/cactus.png"
+  },
+  "icons": {
+    "OIL": "icons/OIL.png",
+    "MISSILE": "icons/MISSILE.png",
+    "GRENADE": "icons/GRENADE.png",
+    "BOOBY": "icons/BOOBY.png",
+    "SHIELD": "icons/SHIELD.png",
+    "NOX": "icons/NOX.png"
+  },
+  "models": {}
+}

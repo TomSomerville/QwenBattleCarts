@@ -1,0 +1,48 @@
+{
+  "_doc": "Asset recipes. type: model | texture | icon | sprite. Run: pipeline.bat build <id>  (or 'all'). Edit prompts freely; seeds make results repeatable.",
+
+  "kart_rustbucket": {
+    "type": "model", "seed": 1101, "orient": "length", "tris": 1800, "length": 2.8,
+    "prompt": "three-quarter front view of a chunky junkyard go-kart racing vehicle, rusty red body with yellow trim, big rear wheels, twin chrome exhaust stacks, isolated on a pure white background"
+  },
+  "kart_zipline": {
+    "type": "model", "seed": 1202, "orient": "length", "tris": 1500, "length": 2.6,
+    "prompt": "three-quarter front view of a small lightweight open-wheel go-kart, green and white, tiny front wing and rear wing, isolated on a pure white background"
+  },
+  "kart_thunderhog": {
+    "type": "model", "seed": 1303, "orient": "length", "tris": 1800, "length": 2.8,
+    "prompt": "three-quarter front view of an off-road dune buggy kart with a roll cage, blue body with orange stripes, chunky tyres, isolated on a pure white background"
+  },
+  "kart_comet": {
+    "type": "model", "seed": 1404, "orient": "length", "tris": 1600, "length": 2.9,
+    "prompt": "three-quarter front view of a sleek wedge-shaped rocket go-kart, purple body with cyan tail fin, jet nozzle at the back, isolated on a pure white background"
+  },
+  "crate": {
+    "type": "model", "seed": 2001, "tris": 400, "length": 1.6,
+    "prompt": "front view of a military green supply crate with a big yellow question mark stencil, metal corners, isolated on a pure white background"
+  },
+  "missile": {
+    "type": "model", "seed": 2002, "orient": "length", "tris": 500, "length": 1.6,
+    "prompt": "three-quarter front view of a cartoon toy rocket missile, red body, white nose cone, grey fins, isolated on a pure white background"
+  },
+  "grenade": {
+    "type": "model", "seed": 2003, "tris": 400, "length": 1.0,
+    "prompt": "front view of a cartoon green pineapple grenade with grey pin and ring, isolated on a pure white background"
+  },
+
+  "road":  { "type": "texture", "seed": 3001, "size": 64, "prompt": "seamless tileable top-down texture of grey asphalt road surface, subtle grain" },
+  "grass": { "type": "texture", "seed": 3002, "size": 64, "prompt": "seamless tileable top-down texture of short green grass, game texture" },
+  "sand":  { "type": "texture", "seed": 3003, "size": 64, "prompt": "seamless tileable top-down texture of warm desert sand with small pebbles" },
+  "wall":  { "type": "texture", "seed": 3004, "size": 64, "aspect": 2, "prompt": "seamless tileable texture of sandstone brick wall, front view" },
+  "crate_face": { "type": "texture", "seed": 3005, "size": 64, "target": "crate", "prompt": "front face of a green military supply crate with a large yellow question mark stencil, flat texture, square" },
+
+  "OIL":     { "type": "icon", "seed": 4001, "prompt": "game item icon of a glossy black oil puddle with rainbow sheen, centered, isolated on a pure white background" },
+  "MISSILE": { "type": "icon", "seed": 4002, "prompt": "game item icon of a red cartoon homing missile with flame, diagonal, centered, isolated on a pure white background" },
+  "GRENADE": { "type": "icon", "seed": 4003, "prompt": "one single green cartoon hand grenade with a silver pin and ring, simple bold game icon, one object only, centered, isolated on a pure white background" },
+  "BOOBY":   { "type": "icon", "seed": 4004, "prompt": "one single green wooden supply crate with a yellow question mark and a lit red fuse on top, simple bold game icon, one object only, centered, isolated on a pure white background" },
+  "SHIELD":  { "type": "icon", "seed": 4005, "prompt": "game item icon of a glowing translucent blue energy bubble shield, centered, isolated on a pure white background" },
+  "NOX":     { "type": "icon", "seed": 4006, "prompt": "one single blue nitrous oxide gas cylinder bottle standing upright with a red band, simple bold game icon, one object only, centered, isolated on a pure white background" },
+
+  "tree":   { "type": "sprite", "seed": 5001, "w": 64, "h": 128, "prompt": "one single stylised cartoon pine tree, the whole tree from trunk to tip, one object only, centered, isolated on a pure white background" },
+  "cactus": { "type": "sprite", "seed": 5002, "w": 64, "h": 128, "prompt": "one single cartoon saguaro cactus, the whole cactus, one object only, centered, isolated on a pure white background" }
+}

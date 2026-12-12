@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BattleCarts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <!-- In-race HUD -->
+  <div id="hud" class="hidden">
+    <div id="hud-lap">LAP 1/3</div>
+    <div id="hud-time">0:00.00</div>
+    <div id="hud-item"><div id="hud-item-icon"></div></div>
+    <div id="hud-pos">1<sup>st</sup></div>
+    <div id="hud-warn" class="hidden">MISSILE LOCK!</div>
+    <div id="hud-status"></div>
+    <div id="hud-center"></div>
+    <div id="hud-speed">0 km/h</div>
+    <canvas id="minimap" width="180" height="180"></canvas>
+    <div id="hud-help"></div>
+  </div>
+
+  <!-- Kart select -->
+  <div id="menu" class="screen">
+    <h1>BATTLE<span>CARTS</span></h1>
+    <div class="menu-row name-row">
+      <label>Your name <input id="opt-name" maxlength="16" placeholder="Racer name" autocomplete="nickname" /></label>
+    </div>
+    <p class="sub">Choose your kart</p>
+    <div id="kart-cards"></div>
+    <div class="opts">
+      <label>Laps <select id="opt-laps"><option>1</option><option>2</option><option selected>3</option><option>5</option></select></label>
+      <label>Rivals <select id="opt-rivals"><option>3</option><option>5</option><option selected>7</option></select></label>
+      <label>AI <select id="opt-ai"><option value="0.92">Easy</option><option value="1" selected>Normal</option><option value="1.06">Hard</option></select></label>
+    </div>
+    <div class="menu-row">
+      <button id="btn-start" class="big">SOLO RACE</button>
+      <button id="btn-online" class="big alt">PLAY ONLINE</button>
+    </div>
+    <p id="menu-error" class="err hidden"></p>
+    <button id="btn-export" class="small" title="Download the built-in kart models as GLB files to edit in Blender">Export base models (.glb)</button>
+    <p id="menu-hint" class="hint"></p>
+  </div>
+
+  <!-- Online: lobby browser -->
+  <div id="online" class="screen hidden">
+    <h1>ONLINE</h1>
+    <p class="sub">Racing as <b id="online-name"></b></p>
+    <div class="panel">
+      <div class="panel-head"><span>Open lobbies</span><button id="btn-refresh" class="small">Refresh</button></div>
+      <ul id="lobby-list"></ul>
+      <p id="lobby-empty" class="hint">No lobbies yet. Create one and invite your friends!</p>
+    </div>
+    <div class="menu-row">
+      <input id="new-lobby-name" maxlength="24" placeholder="Lobby name" />
+      <button id="btn-create" class="big">CREATE LOBBY</button>
+    </div>
+    <p id="online-error" class="err hidden"></p>
+    <button id="btn-online-back" class="small">Back</button>
+  </div>
+
+  <!-- Online: lobby room -->
+  <div id="room" class="screen hidden">
+    <h1 id="room-title">LOBBY</h1>
+    <div class="room-grid">
+      <div class="panel">
+        <div class="panel-head"><span>Racers</span><span id="room-count"></span></div>
+        <ul id="room-players"></ul>
+        <div class="panel-head"><span>Your kart</span></div>
+        <div id="room-karts"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><span>Race settings</span><span id="room-host-note" class="hint"></span></div>
+        <div class="settings">
+          <label>Laps <select id="room-laps"><option>1</option><option>2</option><option>3</option><option>5</option></select></label>
+          <label>Fill with CPU to <select id="room-fill"><option value="1">no CPUs</option><option>2</option><option>4</option><option>6</option><option selected>8</option></select></label>
+          <label>CPU skill <select id="room-skill"><option value="0.92">Easy</option><option value="1">Normal</option><option value="1.06">Hard</option></select></label>
+        </div>
+        <div class="panel-head"><span>Chat</span></div>
+        <div id="chat-log"></div>
+        <form id="chat-form"><input id="chat-input" maxlength="140" placeholder="Say something..." autocomplete="off" /></form>
+      </div>
+    </div>
+    <div class="menu-row">
+      <button id="btn-room-start" class="big">START RACE</button>
+      <button id="btn-room-leave" class="big alt">LEAVE</button>
+    </div>
+    <p id="room-wait" class="hint hidden">Waiting for the host to start the race...</p>
+  </div>
+
+  <!-- Pause (overlay on top of the race) -->
+  <div id="pause" class="screen overlay hidden">
+    <h1>PAUSED</h1>
+    <p id="pause-note" class="sub"></p>
+    <div class="menu-col">
+      <button id="btn-resume" class="big">RESUME</button>
+      <button id="btn-restart" class="big alt">RESTART</button>
+      <button id="btn-quit" class="big alt">QUIT</button>
+    </div>
+    <div id="pause-controls" class="controls-card"></div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+
+  <!-- Results -->
+  <div id="results" class="screen hidden">
+    <h1>RESULTS</h1>
+    <ol id="results-list"></ol>
+    <div class="menu-row">
+      <button id="btn-again" class="big">RACE AGAIN</button>
+      <button id="btn-menu" class="big alt">KART SELECT</button>
+      <button id="btn-to-lobby" class="big hidden">BACK TO LOBBY</button>
+    </div>
+  </div>
+</body>
+<script type="module" src="/src/main.js"></script>
+</html>

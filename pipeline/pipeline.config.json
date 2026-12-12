@@ -1,0 +1,17 @@
+{
+  "comfy_url": "http://127.0.0.1:8189",
+  "comfy_dir": "../tools/ComfyUI_windows_portable",
+  "blender": "C:/Program Files/Blender Foundation/Blender 5.1/blender.exe",
+  "game_assets": "../public/assets",
+  "work_dir": "work",
+  "image_checkpoint": "sd_xl_base_1.0.safetensors",
+  "model_checkpoint": "hunyuan_3d_v2.1.safetensors",
+  "image_steps": 30,
+  "image_cfg": 6.5,
+  "mesh_steps": 30,
+  "mesh_cfg": 5.0,
+  "octree_resolution": 256,
+  "style_suffix": "Nintendo 64 era low-poly 3D game asset, chunky simple shapes, bold flat colours, clean, toy-like, original design",
+  "negative": "text, watermark, logo, signature, blurry, photo of person, realistic photograph, busy background, cropped, cut off, multiple objects, mario, nintendo character, grey background, gradient background, ground shadow, floor, pattern, repeating, tiled, collage, sprite sheet, grid of objects, many objects, duplicates",
+  "bg_removal_model": "birefnet.safetensors"
+}
